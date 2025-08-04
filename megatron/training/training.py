@@ -60,6 +60,15 @@ from .global_vars import (
     get_one_logger)
 from . import one_logger_utils
 
+try:
+    import client_hook
+except ImportError: # for baseline test
+    class _MockClientHook:
+        def __getattr__(self, name):
+            def _mock_func(*args, **kwargs):
+                pass
+            return _mock_func
+    client_hook = _MockClientHook()
 
 stimer = StragglerDetector()
 
@@ -579,6 +588,8 @@ def train_step(forward_step_func, data_iterator,
     """Single training step."""
     args = get_args()
     timers = get_timers()
+
+    client_hook.minibatch_begin_hook()
 
     # Set grad to zero.
     for model_chunk in model:
