@@ -266,7 +266,7 @@ def main():
     args.output_dir.mkdir(parents=True, exist_ok=True)
     
     header_path = args.output_dir / "kninfo.h"
-    source_path = args.output_dir / "triton_kninfo.cc.cpp"
+    source_path = args.output_dir / "triton_kninfo.cc"
 
     try:
         kninfo_data = parse_kninfo_file(args.kninfo_file)

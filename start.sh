@@ -15,12 +15,12 @@ FCCL_BASE_PATH="${MTN_WORKSPACE}/fccl"
 FLEXIBLE_CCL_LIB_PATH="${FCCL_BASE_PATH}/lib/flexible-ccl/build/lib"
 NCCL_BOOTSTRAP_LIB_PATH="${FCCL_BASE_PATH}/lib/nccl-bootstrap/build"
 
-PROXY_HOME="${MTN_WORKSPACE}/LLM-Train-Fault-Tolerance"
+PROXY_HOME="${MTN_WORKSPACE}/proxy"
 PRELOAD_PROXY_LIB="${PROXY_HOME}/build/libproxy.so"
 PRELOAD_BOOTSTRAP_LIB="${NCCL_BOOTSTRAP_LIB_PATH}/libnccl-bootstrap.so"
 PRELOAD_FCCL_LIB="${FLEXIBLE_CCL_LIB_PATH}/libnccl.so"
 
-SERVER_EXECUTABLE="${MTN_WORKSPACE}/LLM-Train-Fault-Tolerance/build/server"
+SERVER_EXECUTABLE="${PROXY_HOME}/build/server"
 
 # ==============================================================================
 # Pre-run Cleanup

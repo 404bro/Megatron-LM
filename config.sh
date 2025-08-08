@@ -8,7 +8,7 @@
 # Source this file in your main training scripts.
 # =================================================================
 
-export MTN_WORKSPACE=/home/liuyz25/mtn-workspace
+export MTN_WORKSPACE=/home/liuyz25/m-test
 export MTN=${MTN_WORKSPACE}/Megatron-LM
 
 export CUDA_DEVICE_MAX_CONNECTIONS=1
@@ -51,7 +51,7 @@ GPT_MODEL_ARGS=(
 TRAINING_ARGS=(
     --micro-batch-size 1 
     --global-batch-size 64
-    --train-iters 5
+    --train-iters 15
     --weight-decay 0.1 
     --adam-beta1 0.9 
     --adam-beta2 0.95 
@@ -68,7 +68,7 @@ TRAINING_ARGS=(
 
 MODEL_PARALLEL_ARGS=(
 	--tensor-model-parallel-size 1
-	--pipeline-model-parallel-size 2
+	--pipeline-model-parallel-size 1
 )
 
 DATA_ARGS=(
